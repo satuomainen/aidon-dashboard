@@ -43,14 +43,14 @@ function DisconnectTab({ mqtt }: Readonly<{ mqtt: MqttContextProviderProps }>) {
         <FormProvider {...methods}>
             <form onSubmit={methods.handleSubmit(onDisconnect)}>
                 <Paper>
-                    <Typography variant="h4" paddingTop={2} paddingBottom={1}>
+                    <Typography variant="h4" sx={{ paddingTop: 2, paddingBottom: 1 }}>
                         Really disconnect?
                     </Typography>
                     <Switch
                         name="clearConfig"
                         label="Clear saved connection values"
                     />
-                    <Typography variant="body1" paddingBottom={2}>
+                    <Typography variant="body1" sx={{ paddingBottom: 2 }}>
                         Are you sure you want to disconnect?
                     </Typography>
                     <Button variant="contained" type="submit" sx={{ marginBottom: 3 }}>Disconnect</Button>

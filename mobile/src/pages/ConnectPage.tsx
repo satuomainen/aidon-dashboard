@@ -54,10 +54,10 @@ export default function ConnectPage() {
     }
 
     return (
-        <Box display="flex" flexDirection="column" justifyContent="center" height="100vh">
+        <Box sx={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', height: '100vh' }}>
             <FormProvider {...methods}>
                 <form onSubmit={methods.handleSubmit(onConnect)}>
-                    <Grid container spacing={1} display="flex" flexDirection="column">
+                    <Grid container spacing={1} sx={{ display: 'flex', flexDirection: 'column' }}>
                         <Card sx={{ padding: 3 }}>
                             <FormControl component="fieldset" variant="standard">
                                 <Typography variant="h5" sx={{paddingBottom: 3}}>Aidon HAN Readings</Typography>
