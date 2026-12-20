@@ -12,11 +12,17 @@ function timestampToString(timestamp: number): string {
     return `${dateString} ${timeString}`;
 }
 
+interface MeasurementSubProps {
+    unit?: string;
+    value?: string;
+}
+
 interface MeasurementCardProps {
     metric: string;
     unit: string;
     value: string;
     lastUpdated?: number;
+    subProp?: MeasurementSubProps;
 }
 
 const icons: {[key: string]: ReactNode} = {
@@ -24,15 +30,24 @@ const icons: {[key: string]: ReactNode} = {
     'kW': <ElectricBoltIcon/>,
 };
 
+function MeasurementSubValue(props: Readonly<MeasurementSubProps>) {
+    const { unit, value } = props;
+    if (!unit || !value) {
+        return null;
+    }
+
+    return <Typography variant="body1">{value} {unit}</Typography>;
+}
+
 export default function MeasurementCard(props: Readonly<MeasurementCardProps>) {
-    const { metric, unit, value, lastUpdated } = props;
+    const { metric, unit, value, lastUpdated, subProp } = props;
     return (
         <Card sx={{ minWidth: 275, marginBottom: 3, display: 'flex', alignItems: 'stretch' }} raised>
             <CardContent sx={{ backgroundColor: '#2a80bf', color: '#fff', display: 'flex', alignItems: 'center' }}>
                 {icons[unit] ?? <QuestionMarkIcon/>}
             </CardContent>
             <CardContent sx={{ alignItems: 'start' }}>
-                <Typography textAlign="left" component="div" sx={{ fontSize: 18 }} color="text.secondary" gutterBottom>
+                <Typography  component="div" sx={{ textAlign: 'left', fontSize: 18 }} color="text.secondary" gutterBottom>
                     {metric}
                 </Typography>
                 <div style={{ display: 'flex' }}>
@@ -46,6 +61,9 @@ export default function MeasurementCard(props: Readonly<MeasurementCardProps>) {
                         {timestampToString(lastUpdated)}
                     </Typography>
                 }
+            </CardContent>
+            <CardContent sx={{ display: 'flex', alignItems: 'start' }}>
+                <MeasurementSubValue unit={subProp?.unit} value={subProp?.value} /> 
             </CardContent>
         </Card>
     );

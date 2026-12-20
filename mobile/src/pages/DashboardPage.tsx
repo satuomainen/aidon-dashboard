@@ -73,6 +73,18 @@ function getTopicsInOrder(topics: Topic[], namePartials: string[]): Topic[] {
     return topicsInOrder;
 }
 
+function enrichWithPowerSubTopics(selectedTopics: Topic[], allTopics: Topic[]) {
+    for (const t of selectedTopics) {
+        const phaseNumber = t.name.match(/phase_(\d)/)?.[1];
+        if (phaseNumber) {
+            const topic = allTopics.find(({ name }) => name.includes(`momentary_active_import_phase_${phaseNumber}`));
+            if (topic && topic.unit && topic.value) {
+                t.subTopic = { unit: topic.unit, value: topic.value };
+            }
+        }
+    }
+}
+
 export default function DashboardPage() {
     const [ tabNumber, setTabNumber ] = useState(1);
     const mqtt = useMqtt();
@@ -85,6 +97,8 @@ export default function DashboardPage() {
     const currentTopicsInOrder = getTopicsInOrder(
         mqttTopics,
         [ 'current_phase_1', 'current_phase_2', 'current_phase_3' ]);
+
+    enrichWithPowerSubTopics(currentTopicsInOrder, mqttTopics);
 
     return (
         <>

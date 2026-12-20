@@ -3,12 +3,18 @@ import type { MqttClient } from 'mqtt';
 import mqtt from 'mqtt';
 import { mqttTopics } from './mqtt-topic-config.ts';
 
+interface SubTopic {
+    unit: string;
+    value: string;
+}
+
 export interface Topic {
     name: string;
     localization: string;
     unit?: string;
     value?: string;
     lastUpdated?: number;
+    subTopic?: SubTopic;
 }
 
 interface State {

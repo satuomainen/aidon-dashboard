@@ -29,4 +29,19 @@ export const mqttTopics: Readonly<Topic[]> = [
         localization: 'Current L3',
         unit: 'A',
     },
+    {
+        name: 'momentary_active_import_phase_1/state',
+        localization: 'Active Import L1',
+        unit: 'kW',
+    },
+    {
+        name: 'momentary_active_import_phase_2/state',
+        localization: 'Active Import L2',
+        unit: 'kW',
+    },
+    {
+        name: 'momentary_active_import_phase_3/state',
+        localization: 'Active Import L3',
+        unit: 'kW',
+    },
 ];

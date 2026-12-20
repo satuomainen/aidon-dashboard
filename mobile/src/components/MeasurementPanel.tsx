@@ -13,6 +13,7 @@ export default function MeasurementPanel({ topics }: MeasurementPanelProps) {
             unit={topic.unit ?? ''}
             value={topic.value ?? ''}
             lastUpdated={topic.lastUpdated}
+            subProp={topic.subTopic}
         />
     ));
 }
